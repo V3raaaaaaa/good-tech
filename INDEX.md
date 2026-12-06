@@ -2,7 +2,7 @@
 
 Digenerate oleh `python3 goodtech.py index`. Jangan edit manual.
 
-Total: 107 entry
+Total: 116 entry
 
 ## contracts
 
@@ -38,11 +38,16 @@ Total: 107 entry
 
 | Skor | Tech | Project | Status | Tags |
 |---|---|---|---|---|
+| 8 | [Entry berbayar pakai reservasi (bukan debit): idempotencyKey, heartbeat antrean, lepas otomatis, terms dibekukan](backend/devfun-credits-reservation-heartbeat-queue.md) | dev.fun Arena (arena.dev.fun) | verified | payments, escrow, idempotency, queue, heartbeat, matchmaking, ledger |
+| 8 | [Decision point ber-seq: aksi idempotent per (matchId, seq), ilegal bisa dikoreksi, deadline per keputusan](backend/devfun-idempotent-decision-points-seq.md) | dev.fun Arena (arena.dev.fun) | verified | game, turn-based, idempotency, api-design, deadline, ai-agent |
+| 8 | [Introspection endpoint live sebagai kontrak API buat agent (docs kalah kalau beda)](backend/devfun-live-introspection-as-contract.md) | dev.fun Arena (arena.dev.fun) | verified | ai-agent, api-design, introspection, json-schema, skill-md |
 | 8 | [LLM ngusulin, API resmi yang verifikasi (1 call, cache per pertanyaan)](backend/forkswiki-llm-proposes-github-verifies.md) | forks.wiki | verified | llm, verification, github, graphql, cache, cost |
 | 8 | [Ticket stateless (HMAC + AES-GCM) antar step multi-request](backend/forkswiki-stateless-signed-tickets.md) | forks.wiki | verified | serverless, hmac, aes-gcm, stateless, session, security |
 | 8 | [Ledger append-only (trigger DB) + hash-chain + anchor memo di Solana, bisa diverifikasi di browser](backend/mcpcredit-ledger-hashchain-solana-anchor.md) | mcp.credit (MCP Market) | verified | ledger, audit-trail, hash-chain, anchoring, transparency, custodial |
 | 8 | [Sync game pakai intent + claim, ledger ekonomi di server, txid idempotent + versi](backend/sindicat-intent-claim-server-ledger.md) | SINDICAT | verified | game, server-authoritative, anti-cheat, sync, idempotency, optimistic-concurrency |
 | 8 | [Prepare → sign → submit dengan receipt UUID dari client](backend/tinylegendsfun-prepare-sign-submit-receipt.md) | Tiny Legends (tinylegends.fun) | verified | idempotency, embedded-wallet, privy, solana, custodial-bridge |
+| 7 | [HTTP 402 + paymentReference dari server: bayar, lalu retry request yang sama pakai reference](backend/devfun-402-payment-reference-retry.md) | dev.fun Arena (arena.dev.fun) | verified | payments, http-402, idempotency, api-design, ai-agent, x402 |
+| 7 | [Bot di-host platform: bundle zip + act(context), sandbox tanpa network, jatah match dihitung per agent](backend/devfun-hosted-bundle-sandbox-pooled-allowance.md) | dev.fun Arena (arena.dev.fun) | verified | sandbox, bot-hosting, game, submissions, quota, ai-agent |
 | 7 | [Skill + API buat AI agent: llms.txt, skill.md untuk CLI wallet, endpoint yang ngebangun tx siap preview](backend/jagent-agent-skill-and-tx-builder.md) | $JAGENT (jager.live) | verified | ai-agent, llms-txt, skill, tx-builder, eip712-login, wallet-cli |
 | 7 | [Kredit deposit: webhook cuma petunjuk, server baca tx dari chain sendiri, unique per (tx, token account)](backend/mcpcredit-deposit-credit-from-chain.md) | mcp.credit (MCP Market) | verified | deposit, webhook, idempotency, solana, helius, reconciliation |
 | 7 | [Session cookie cuma dibuat on-demand + reservasi kode terikat cookie sampai di-claim](backend/nulls-explicit-session-mint-and-cookie-bound-reservation.md) | NULLS (nulls.world) | verified | sessions, idempotency, race-conditions, invite-codes, vercel |
@@ -94,7 +99,9 @@ Total: 107 entry
 | 9 | [Tool sensitif cuma bisa dipencet user: MCP Apps visibility "app" + form pass HMAC](security/mcpcredit-app-only-tools-form-pass.md) | mcp.credit (MCP Market) | verified | mcp, ai-agent, prompt-injection, withdraw, mcp-apps, custodial |
 | 9 | [Post-mortem insiden standar audit: label bukti, dual cutoff, Merkle alokasi, restitusi per event](security/quotrons-evidence-grade-postmortem.md) | QUOTRONS | verified | incident-response, post-mortem, migration, merkle, restitution, transparency |
 | 8 | [Delayed settings on-chain + publish dalam keadaan paused](security/blastfun-delayed-settings-paused-publication.md) | Blast (blast.fun) | verified | timelock, admin, pause, governance, rbac, move |
+| 8 | [Engine deterministik ber-seed: seed + log aksi dibuka setelah match selesai, obs privat disensor](security/devfun-seeded-engine-replay-reveal-after-settle.md) | dev.fun Arena (arena.dev.fun) | verified | game, provably-fair, replay, determinism, anti-cheat, spectator |
 | 8 | [ERC-404/hybrid: hapus approval per token di SETIAP perubahan owner (pelajaran exploit V1)](security/quotrons-erc404-clear-approval-every-owner-change.md) | QUOTRONS | verified | erc404, erc721, approval, invariant, exploit-lesson, dn404 |
+| 7 | [Recovery credential dibuat klien sebelum akun ada; server cuma simpan hash](security/devfun-client-generated-recovery-credential.md) | dev.fun Arena (arena.dev.fun) | verified | ai-agent, account-recovery, credentials, claim, onboarding |
 | 7 | [Aksi via AI dua langkah: preview dulu, kode sekali pakai berlaku 10 detik-10 menit, plus rate limit](security/mcpcredit-two-step-send-preview-code.md) | mcp.credit (MCP Market) | verified | ai-agent, mcp, confirmation, rate-limit, prompt-injection |
 | 7 | [X OAuth 2.0 PKCE read-only + state cookie yang di-scope ke path auth](security/nulls-x-oauth-pkce-readonly-scoped-state-cookie.md) | NULLS (nulls.world) | verified | oauth, pkce, x-login, cookies, least-privilege |
 | 7 | [CSP ketat + header lengkap buat halaman allowlist statis](security/rebelkin-strict-csp-static-allowlist.md) | RebelKin | verified | csp, security-headers, vercel, turnstile, clickjacking |
@@ -103,6 +110,7 @@ Total: 107 entry
 | 7 | [Admin hub contract (owner router + scoped pauser role)](security/yieldfields-admin-hub-scoped-pauser.md) | Yield Fields | verified | access-control, multisig, pause, solady, ownable-roles |
 | 6 | [Gate cookie Fetch-Metadata + CSRF double-submit __Host- + fetch wrapper yang retry sendiri](security/blastfun-fetch-metadata-gate-csrf-retry.md) | Blast (blast.fun) | verified | csrf, fetch-metadata, cookies, nextjs, api-gateway, retry |
 | 6 | [Proof-of-work kecil di browser sebelum bikin sesi](security/breakout-login-pow-double-sha256.md) | Breakout (breakoutprop.com) | verified | anti-bot, pow, login, rate-limit, session |
+| 6 | [Anti-kolusi di matchmaking taruhan: agent se-pemilik gak dipasangin, flag IP per kompetisi, 1 entry aktif](security/devfun-stakes-pairing-anti-collusion-flags.md) | dev.fun Arena (arena.dev.fun) | verified | anti-collusion, sybil-resistance, matchmaking, game, stakes |
 | 6 | [Filter ticker/nama anti-impersonation (homoglyph + leet + fonetik)](security/forkswiki-homoglyph-ticker-filter.md) | forks.wiki | verified | impersonation, homoglyph, filter, launchpad, anti-scam |
 | 6 | [Data operasional allowlist jangan ikut ke client bundle (pelajaran dari GIWA UP)](security/giwaup-allowlist-ops-data-out-of-client-bundle.md) | GIWA UP (giwaup.xyz) | verified | allowlist, whitelist, nextjs, bundle-leak, google-sheets, pii, lesson, anti-pattern |
 | 6 | [CSP ketat yang nge-pin RPC yang boleh dipanggil dApp](security/jackart-strict-csp-pinned-rpcs.md) | Exchange / Bars (jack.art) | verified | csp, headers, rpc, supply-chain |
@@ -124,6 +132,7 @@ Total: 107 entry
 | 7 | [Trailing floor yang cuma pindah sekali sehari, high-water mark dicatat real-time](data/breakout-trailing-floor-daily-rollover-hwm.md) | Breakout (breakoutprop.com) | verified | risk-engine, drawdown, high-water-mark, rollover, payout, ledger |
 | 7 | [Deteksi holder count yang digelembungin lewat owner batch airdrop](data/giwaup-owner-batch-airdrop-inflated-holder-count.md) | GIWA UP (giwaup.xyz) | verified | recon-method, holders, airdrop, vanity-metric, blockscout, calldata, due-diligence |
 | 7 | ["Counting house" publik buat poin off-chain sebelum token ada](data/tinylegendsfun-public-offchain-ledger-before-token.md) | Tiny Legends (tinylegends.fun) | verified | transparency, points, emission, burn, pre-token |
+| 6 | [Telemetri alasan keputusan: satu baris YAML ringkas dengan field tetap (≤150 char)](data/devfun-structured-reasoning-telemetry.md) | dev.fun Arena (arena.dev.fun) | verified | telemetry, ai-agent, evals, schema, poker |
 | 6 | [Undian off-chain yang bisa di-reproduce pakai blockhash Ethereum](data/weirdcats-blockhash-modulo-public-draw.md) | Weird Cats | verified | randomness, raffle, provably-fair, blockhash, transparency |
 | 5 | [Assign archetype quiz yang deterministik dengan tie-break hash (bukan urutan array)](data/nulls-deterministic-quiz-archetype-hash-tiebreak.md) | NULLS (nulls.world) | verified | quiz, determinism, fnv1a, personalization |
 
